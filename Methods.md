@@ -2,13 +2,72 @@ Available methods in version 1.3.1 (all available from shared class 'Utils') :
 
 ## Utils.cs
 ### GetValueDescriptionEnumerable<T>()
+Returns description of enum field.
 
+Example
+```C#
+    public enum KomunikatKod
+    {
+        [Description("User must enter valid captcha")]
+        NeedCaptcha = 1,
+        [Description("Result returned to many ID's")]
+        TooManyIds = 2,
+        [Description("Result empty")]
+        NoSubjects = 4,
+        [Description("User must login")]
+        NoSession = 7
+    }
+```
 ### PreserveStackTrace()
+When using throw(); to pass exception to be handled in parent method, exception will not have full stack trace.
+
+Example:
+```C#
+    try
+    {
+        throw new ArgumentException(nameof(test));
+    }
+    catch (Exception)
+    {
+         throw;
+    }
+```
+Will produce this exception, notice that line 54 is line where throw; is.
+```
+System.ArgumentException: test
+   w TestApp.Program.testFunc(String test) TestApp\Program.cs:wiersz 54
+   w TestApp.Program.Main(String[] args) w TestApp\Program.cs:wiersz 17
+```
+Now using function will produce more complete exception:
+```C#
+    try
+    {
+        throw new ArgumentException(nameof(test));
+    }
+    catch (Exception e)
+    {
+        Utils.PreserveStackTrace(e);
+        throw e;
+    }
+```
+Where line 51 is 'throw new Arg...' and line 56 is throw e;.
+```
+System.ArgumentException: test
+   w TestApp.Program.testFunc(String test) w TestApp\Program.cs:wiersz 51
+   w TestApp.Program.testFunc(String test) w TestApp\Program.cs:wiersz 56
+   w TestApp.Program.Main(String[] args) w TestApp\Program.cs:wiersz 18
+```
+
 
 ### GetVersion()
+Returns version of and assembly based on type.
 
+Example:
+```C#
+    GetVersion(typeof(Utils));
+```
 ### GetUtilsVersion()
-
+Returns version of Utils library using method shown above.
 ## AddressUtils.cs
 ### FormatAddress()
 Format Polish address from raw city, street etc. to one string.
@@ -26,7 +85,9 @@ Format Polish postal code and returns in XX-XXX format.
 
 ## HashUtils.cs
 ### Sha1()
+Returns SHA-1 hash of given string, optional parameter is encoding to use (null equals UTF-8).
 ### Md5()
+Returns MD5 hash of given string, optional parameter is encoding to use (null equals UTF-8).
 ## NipUtils.cs
 ### ValidateNip()
 ### FormatNip()
