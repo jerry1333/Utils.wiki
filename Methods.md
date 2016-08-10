@@ -68,6 +68,8 @@ Example:
 ```
 ### GetUtilsVersion()
 Returns version of Utils library using method shown above.
+
+
 ## AddressUtils.cs
 ### FormatAddress()
 Format Polish address from raw city, street etc. to one string.
@@ -83,23 +85,32 @@ FormatAddress("Warszawa", "00-000", "Warszawa", null, "12") => "Warszawa 12, 00-
 ### FormatPostalCode()
 Format Polish postal code and returns in XX-XXX format.
 
+
 ## HashUtils.cs
 ### Sha1()
 Returns SHA-1 hash of given string, optional parameter is encoding to use (null equals UTF-8).
 ### Md5()
 Returns MD5 hash of given string, optional parameter is encoding to use (null equals UTF-8).
+
+
 ## NipUtils.cs
 ### ValidateNip()
 ### FormatNip()
+
+
 ## RegExUtils.cs
 ### VerifyRegexPattern()
 ### RemoveNonNumbers()
 ### RemoveNonAplhaNumbers()
 ### RemoveNonAplha()
 ### RemoveRegexPattern()
+
+
 ## RegonUtils.cs
 ### ValidateRegon()
 ### Regon9To14()
+
+
 ## StringUtils.cs
 ### IsNullOrEmpty()
 ### SplitWithCheckSeparator()
