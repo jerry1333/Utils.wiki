@@ -86,6 +86,10 @@ FormatAddress("Warszawa", "00-000", "Warszawa", null, "12") => "Warszawa 12, 00-
 Format Polish postal code and returns in XX-XXX format.
 
 
+## EnumerableUtils.cs
+### IsIn
+
+
 ## HashUtils.cs
 ### Sha1()
 Returns SHA-1 hash of given string, optional parameter is encoding to use (null equals UTF-8).
@@ -98,8 +102,20 @@ Returns MD5 hash of given string, optional parameter is encoding to use (null eq
 ### FormatNip()
 
 
+## NumberUtils.cs
+### IsBetweenII()
+min <= value <= max
+### IsBetweenEI()
+min < value <= max
+### IsBetweenIE()
+min <= value < max
+### IsBetweenEE()
+min < value < max
+
+
 ## RegExUtils.cs
-### VerifyRegexPattern()
+### IsPatternValid()
+Return true if provided string is valid regex pattern.
 ### RemoveNonNumbers()
 ### RemoveNonAplhaNumbers()
 ### RemoveNonAplha()
@@ -108,9 +124,23 @@ Returns MD5 hash of given string, optional parameter is encoding to use (null eq
 
 ## RegonUtils.cs
 ### ValidateRegon()
+Validate REGON number ([Wikipedia](https://pl.wikipedia.org/wiki/REGON))
 ### Regon9To14()
+Converts 9 digits REGON to 14 digits 
 
 
 ## StringUtils.cs
 ### IsNullOrEmpty()
+Simple extension method. Instead:
+```C#
+var test = "Sample string";
+if (string.IsNullOrEmpty(test)) 
+    return "It works!";
+```
+You can use:
+```C#
+var test = "Sample string";
+if (test.IsNullOrEmpty()) 
+    return "It works!";
+```
 ### SplitWithCheckSeparator()
