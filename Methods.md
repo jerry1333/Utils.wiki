@@ -1,4 +1,4 @@
-Available methods in version 1.3.1 (all available from shared class 'Utils') :
+Available methods in version 1.4.0 (all available from shared class 'Utils') :
 
 ## Utils.cs
 ### GetValueDescriptionEnumerable<T>()
